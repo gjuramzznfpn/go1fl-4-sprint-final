@@ -111,7 +111,7 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 		return 0, errors.New("Продолжительность должна быть больше 0")
 	}
 
-	return (weight * meanSpeed(steps, height, duration) * duration.Minutes()) / minInH, nil
+	return weight * meanSpeed(steps, height, duration) * duration.Minutes() / minInH, nil
 }
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {

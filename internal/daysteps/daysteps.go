@@ -54,7 +54,7 @@ func DayActionInfo(data string, weight, height float64) string {
 		return ""
 	}
 
-	distance := (float64(steps) * stepLength) / float64(mInKm)
+	distance := float64(steps) * stepLength / mInKm
 
 	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 
