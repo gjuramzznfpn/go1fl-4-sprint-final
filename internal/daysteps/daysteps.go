@@ -1,7 +1,6 @@
 package daysteps
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -21,7 +20,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 	tokens := strings.Split(data, ",")
 
 	if len(tokens) != 2 {
-		return 0, 0, errors.New("Строка должна содержать два параметра разделенныйх запятой")
+		return 0, 0, fmt.Errorf("data must be 2 comma separated values, got '%v'", data)
 	}
 
 	steps, err := strconv.Atoi(tokens[0])
@@ -31,7 +30,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 	}
 
 	if steps <= 0 {
-		return 0, 0, errors.New("Колличество шагов должно быть больше 0")
+		return 0, 0, fmt.Errorf("number of steps must be greater than 0, got '%v'", steps)
 	}
 
 	duration, err := time.ParseDuration(tokens[1])
@@ -41,7 +40,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 	}
 
 	if duration <= 0 {
-		return 0, 0, errors.New("Продолжительность должна быть больше 0")
+		return 0, 0, fmt.Errorf("duration must be greater than 0, got '%v'", duration)
 	}
 
 	return steps, duration, nil
@@ -49,6 +48,10 @@ func parsePackage(data string) (int, time.Duration, error) {
 
 func DayActionInfo(data string, weight, height float64) string {
 	steps, duration, err := parsePackage(data)
+
+	if err != nil {
+		return ""
+	}
 
 	if steps <= 0 {
 		return ""

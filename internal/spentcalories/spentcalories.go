@@ -22,7 +22,7 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	tokens := strings.Split(data, ",")
 
 	if len(tokens) != 3 {
-		return 0, "", 0, errors.New("Строка должна содержать 3 параметра разделенныйх запятой")
+		return 0, "", 0, fmt.Errorf("data must be 3 comma separated values, got '%v'", data)
 	}
 
 	steps, err := strconv.Atoi(tokens[0])
@@ -32,7 +32,7 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	}
 
 	if steps <= 0 {
-		return 0, "", 0, errors.New("Колличество шагов должно быть больше 0")
+		return 0, "", 0, fmt.Errorf("number of steps must be greater than 0, got '%v'", steps)
 	}
 
 	duration, err := time.ParseDuration(tokens[2])
@@ -42,7 +42,7 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	}
 
 	if duration <= 0 {
-		return 0, "", 0, errors.New("Продолжительность должна быть больше 0")
+		return 0, "", 0, fmt.Errorf("duration must be greater than 0, got '%v'", duration)
 	}
 
 	return steps, tokens[1], duration, nil
@@ -84,6 +84,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 			return "", err
 		}
 	default:
+		// Русский текст ошибки согласно тз
 		err := errors.New("неизвестный тип тренировки")
 		log.Println(err)
 		return "", err
@@ -96,19 +97,19 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	if steps <= 0 {
-		return 0, errors.New("Колличество шагов должно быть больше 0")
+		return 0, fmt.Errorf("number of steps must be greater than 0, got '%v'", steps)
 	}
 
 	if weight <= 0 {
-		return 0, errors.New("Вес должен быть больше 0")
+		return 0, fmt.Errorf("weight must be greater than 0, got '%v'", weight)
 	}
 
 	if height <= 0 {
-		return 0, errors.New("Рост должен быть больше 0")
+		return 0, fmt.Errorf("height must be greater than 0, got '%v'", height)
 	}
 
 	if duration <= 0 {
-		return 0, errors.New("Продолжительность должна быть больше 0")
+		return 0, fmt.Errorf("duration must be greater than 0, got '%v'", duration)
 	}
 
 	return weight * meanSpeed(steps, height, duration) * duration.Minutes() / minInH, nil
